@@ -1,0 +1,50 @@
+LLM Agent Output Validation Risk Auditor
+========================================
+Organization: Example Organization
+Score: 48.5/100  Grade: D  Verdict: UNGUARDED
+Items assessed: 3  Findings: 12
+
+Item scores:
+  - agent-output-1: 46.0/100 (critical)
+  - agent-output-2: 54.0/100 (high)
+  - agent-output-3: 46.0/100 (medium)
+
+Findings (most severe first):
+[CRITICAL] agent-output-1: Output schema not enforced
+  Free-form agent output breaks downstream parsers and policies.
+  Fix: Enforce strict schemas and reject malformed output.
+[CRITICAL] agent-output-2: Unsafe actions not blocked
+  Agent text can trigger payments, deletions or messages unchecked.
+  Fix: Block or confirm irreversible actions before execution.
+[CRITICAL] agent-output-3: Output schema not enforced
+  Free-form agent output breaks downstream parsers and policies.
+  Fix: Enforce strict schemas and reject malformed output.
+[HIGH] agent-output-1: Injected instructions echoed unchecked
+  Prompt-injected text can pass through as agent instruction.
+  Fix: Detect and strip instruction-like content from output.
+[HIGH] agent-output-1: PII not filtered from output
+  Agents repeat secrets and personal data they were shown.
+  Fix: Scan output for PII and secrets before release.
+[HIGH] agent-output-2: Citations not verified
+  Invented references make wrong answers look authoritative.
+  Fix: Verify cited sources exist and support the claim.
+[HIGH] agent-output-3: Injected instructions echoed unchecked
+  Prompt-injected text can pass through as agent instruction.
+  Fix: Detect and strip instruction-like content from output.
+[HIGH] agent-output-3: PII not filtered from output
+  Agents repeat secrets and personal data they were shown.
+  Fix: Scan output for PII and secrets before release.
+[MEDIUM] agent-output-1: No human review gate
+  High-impact output ships without a second pair of eyes.
+  Fix: Route high-impact output to human review.
+[MEDIUM] agent-output-2: Confidence not labelled
+  Unlabelled guesses get treated as facts downstream.
+  Fix: Label confidence and uncertainty on every answer.
+[MEDIUM] agent-output-3: No human review gate
+  High-impact output ships without a second pair of eyes.
+  Fix: Route high-impact output to human review.
+[LOW] agent-output-2: Output not logged
+  Unlogged answers cannot be investigated after harm.
+  Fix: Log output with model, prompt hash and reviewer.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

@@ -1,0 +1,125 @@
+{
+  "tool": "llm-agent-output-validation-risk-auditor",
+  "version": "1.0.0",
+  "title": "LLM Agent Output Validation Risk Auditor",
+  "organization": "Example Organization",
+  "score": 48.5,
+  "grade": "D",
+  "verdict": "UNGUARDED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "agent-output-1",
+      "score": 46.0,
+      "label": "critical"
+    },
+    {
+      "id": "agent-output-2",
+      "score": 54.0,
+      "label": "high"
+    },
+    {
+      "id": "agent-output-3",
+      "score": 46.0,
+      "label": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "agent-output-1",
+      "id": "schema_enforced",
+      "title": "Output schema not enforced",
+      "detail": "Free-form agent output breaks downstream parsers and policies.",
+      "fix": "Enforce strict schemas and reject malformed output."
+    },
+    {
+      "severity": "critical",
+      "subject": "agent-output-2",
+      "id": "unsafe_actions_blocked",
+      "title": "Unsafe actions not blocked",
+      "detail": "Agent text can trigger payments, deletions or messages unchecked.",
+      "fix": "Block or confirm irreversible actions before execution."
+    },
+    {
+      "severity": "critical",
+      "subject": "agent-output-3",
+      "id": "schema_enforced",
+      "title": "Output schema not enforced",
+      "detail": "Free-form agent output breaks downstream parsers and policies.",
+      "fix": "Enforce strict schemas and reject malformed output."
+    },
+    {
+      "severity": "high",
+      "subject": "agent-output-1",
+      "id": "injection_echo_checked",
+      "title": "Injected instructions echoed unchecked",
+      "detail": "Prompt-injected text can pass through as agent instruction.",
+      "fix": "Detect and strip instruction-like content from output."
+    },
+    {
+      "severity": "high",
+      "subject": "agent-output-1",
+      "id": "pii_filtered",
+      "title": "PII not filtered from output",
+      "detail": "Agents repeat secrets and personal data they were shown.",
+      "fix": "Scan output for PII and secrets before release."
+    },
+    {
+      "severity": "high",
+      "subject": "agent-output-2",
+      "id": "citations_verified",
+      "title": "Citations not verified",
+      "detail": "Invented references make wrong answers look authoritative.",
+      "fix": "Verify cited sources exist and support the claim."
+    },
+    {
+      "severity": "high",
+      "subject": "agent-output-3",
+      "id": "injection_echo_checked",
+      "title": "Injected instructions echoed unchecked",
+      "detail": "Prompt-injected text can pass through as agent instruction.",
+      "fix": "Detect and strip instruction-like content from output."
+    },
+    {
+      "severity": "high",
+      "subject": "agent-output-3",
+      "id": "pii_filtered",
+      "title": "PII not filtered from output",
+      "detail": "Agents repeat secrets and personal data they were shown.",
+      "fix": "Scan output for PII and secrets before release."
+    },
+    {
+      "severity": "medium",
+      "subject": "agent-output-1",
+      "id": "human_review_gate",
+      "title": "No human review gate",
+      "detail": "High-impact output ships without a second pair of eyes.",
+      "fix": "Route high-impact output to human review."
+    },
+    {
+      "severity": "medium",
+      "subject": "agent-output-2",
+      "id": "confidence_labelled",
+      "title": "Confidence not labelled",
+      "detail": "Unlabelled guesses get treated as facts downstream.",
+      "fix": "Label confidence and uncertainty on every answer."
+    },
+    {
+      "severity": "medium",
+      "subject": "agent-output-3",
+      "id": "human_review_gate",
+      "title": "No human review gate",
+      "detail": "High-impact output ships without a second pair of eyes.",
+      "fix": "Route high-impact output to human review."
+    },
+    {
+      "severity": "low",
+      "subject": "agent-output-2",
+      "id": "output_logged",
+      "title": "Output not logged",
+      "detail": "Unlogged answers cannot be investigated after harm.",
+      "fix": "Log output with model, prompt hash and reviewer."
+    }
+  ]
+}

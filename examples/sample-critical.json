@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organization",
+  "agent_outputs": [
+    {
+      "id": "agent-output-1",
+      "criticality": "critical",
+      "schema_enforced": false,
+      "unsafe_actions_blocked": false,
+      "pii_filtered": false,
+      "citations_verified": false,
+      "injection_echo_checked": false,
+      "confidence_labelled": false,
+      "human_review_gate": false,
+      "output_logged": false
+    },
+    {
+      "id": "agent-output-2",
+      "criticality": "high",
+      "schema_enforced": false,
+      "unsafe_actions_blocked": false,
+      "pii_filtered": false,
+      "citations_verified": false,
+      "injection_echo_checked": false,
+      "confidence_labelled": false,
+      "human_review_gate": false,
+      "output_logged": false
+    },
+    {
+      "id": "agent-output-3",
+      "criticality": "medium",
+      "schema_enforced": false,
+      "unsafe_actions_blocked": false,
+      "pii_filtered": false,
+      "citations_verified": false,
+      "injection_echo_checked": false,
+      "confidence_labelled": false,
+      "human_review_gate": false,
+      "output_logged": false
+    }
+  ]
+}

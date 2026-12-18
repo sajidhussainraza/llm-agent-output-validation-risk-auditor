@@ -1,0 +1,28 @@
+{
+  "tool": "llm-agent-output-validation-risk-auditor",
+  "version": "1.0.0",
+  "title": "LLM Agent Output Validation Risk Auditor",
+  "organization": "Example Organization",
+  "score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "agent-output-1",
+      "score": 100.0,
+      "label": "critical"
+    },
+    {
+      "id": "agent-output-2",
+      "score": 100.0,
+      "label": "high"
+    },
+    {
+      "id": "agent-output-3",
+      "score": 100.0,
+      "label": "medium"
+    }
+  ],
+  "findings": []
+}
